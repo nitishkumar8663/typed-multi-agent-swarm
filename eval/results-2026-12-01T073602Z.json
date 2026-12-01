@@ -1,0 +1,51 @@
+{
+  "run": "2026-12-01T073602Z",
+  "split": "holdout",
+  "go": true,
+  "dev": [
+    0,
+    0
+  ],
+  "holdout": [
+    6,
+    6
+  ],
+  "cases": [
+    {
+      "id": "hold-01-flatten",
+      "split": "holdout",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "hold-02-word-count",
+      "split": "holdout",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "hold-03-binary-search",
+      "split": "holdout",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "hold-04-merge-sorted",
+      "split": "holdout",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "hold-05-escalate-stub-reviewer",
+      "split": "holdout",
+      "passed": true,
+      "detail": "ESCALATED as expected (escalated: review: still requesting changes after 3 correction round(s))"
+    },
+    {
+      "id": "hold-06-retry-flaky-coder",
+      "split": "holdout",
+      "passed": true,
+      "detail": "APPROVED, independent check passed, retry of coder seen"
+    }
+  ]
+}

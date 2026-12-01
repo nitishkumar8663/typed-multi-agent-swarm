@@ -1,0 +1,72 @@
+Typed Multi-Agent Swarm - demo evidence
+Task in all scenes: write and review `is_prime(n)`.
+Agents are deterministic stubs; no model is called.
+
+SCENE 1 - happy path: researcher -> coder -> 2 reviewers -> QA
+  task: Write a small Python function `is_prime(n)` and review it.
+  #01 [run_started] task 'demo-scene-1': Write a small Python function `is_prime(n)` and review it.
+  #02 [handoff] researcher-qwen3.8 -> coder (stage research, attempt 1)
+  #03 [handoff] coder-qwen3-coder -> reviewer (stage code, attempt 1)
+  #04 [vote] reviewer-glimmer-1: approve (round 1) - correct; handles n < 2
+  #05 [vote] reviewer-glimmer-2: approve (round 1) - clean; no secrets, no scope creep
+  #06 [tally] round 1: 2 approve / 0 request-changes -> approve
+  #07 [handoff] reviewers -> qa (stage review, approved 2-0)
+  #08 [handoff] qa-qwen3.8 -> supervisor (stage qa, attempt 1)
+  #09 [run_finished] approved - ready for Nitish (final human gate)
+  [scene-1 final] state validates OK
+    stage=done verdict=approve outcome=approved
+    research_notes=2 code_lines=8 votes=2 handoffs=4 attempts={'researcher': 1, 'coder': 1, 'reviewer': 2, 'qa': 1}
+    vote: reviewer-glimmer-1 -> approve (round 1) - correct; handles n < 2
+    vote: reviewer-glimmer-2 -> approve (round 1) - clean; no secrets, no scope creep
+    audit events: 9
+  => APPROVED, ready for Nitish (final human gate)
+
+SCENE 2 - disagreement: reviewers split 1-1, supervisor tie-breaks
+  #01 [run_started] task 'demo-scene-2': Write a small Python function `is_prime(n)` and review it.
+  #02 [handoff] researcher-qwen3.8 -> coder (stage research, attempt 1)
+  #03 [handoff] coder-qwen3-coder -> reviewer (stage code, attempt 1)
+  #04 [vote] reviewer-glimmer-1: approve (round 1) - correct for ints
+  #05 [vote] reviewer-glimmer-2: request_changes (round 1) - is_prime(True) returns True - bool is an int
+  #06 [tally] round 1: 1 approve / 1 request-changes - tie, broken by supervisor: request_changes -> request_changes
+  #07 [correction] review requested changes; correction round 1; back to coder
+  #08 [handoff] reviewers -> coder (stage review, changes requested)
+  #09 [handoff] coder-qwen3-coder -> reviewer (stage code, attempt 1)
+  #10 [vote] reviewer-glimmer-1: approve (round 2) - correct for ints
+  #11 [vote] reviewer-glimmer-2: approve (round 2) - bool guard added; correct
+  #12 [tally] round 2: 2 approve / 0 request-changes -> approve
+  #13 [handoff] reviewers -> qa (stage review, approved 2-0)
+  #14 [handoff] qa-qwen3.8 -> supervisor (stage qa, attempt 1)
+  #15 [run_finished] approved - ready for Nitish (final human gate)
+  [scene-2 final] state validates OK
+    stage=done verdict=approve outcome=approved
+    research_notes=1 code_lines=14 votes=4 handoffs=6 attempts={'researcher': 1, 'coder': 2, 'reviewer': 4, 'qa': 1}
+    vote: reviewer-glimmer-1 -> approve (round 1) - correct for ints
+    vote: reviewer-glimmer-2 -> request_changes (round 1) - is_prime(True) returns True - bool is an int
+    vote: reviewer-glimmer-1 -> approve (round 2) - correct for ints
+    vote: reviewer-glimmer-2 -> approve (round 2) - bool guard added; correct
+    audit events: 15
+  code shipped is the revised version: True
+  => round 1 tie broken by supervisor (request changes); round 2 unanimous approve
+
+SCENE 3 - malformed handoff: first coder returns code=123 (int)
+  The schema says code must be a string or None. Watch the supervisor reject it and use the replacement coder.
+  #01 [run_started] task 'demo-scene-3': Write a small Python function `is_prime(n)` and review it.
+  #02 [handoff] researcher-qwen3.8 -> coder (stage research, attempt 1)
+  #03 [retry] coder-broken failed at stage code (attempt 1/2): malformed handoff rejected: handoff from stage code: field 'code' must be None or a non-empty string
+  #04 [retry] coder-broken failed at stage code (attempt 2/2): malformed handoff rejected: handoff from stage code: field 'code' must be None or a non-empty string
+  #05 [replace] coder-broken exhausted (2 attempt(s)); trying next coder agent: coder-qwen3-coder
+  #06 [handoff] coder-qwen3-coder -> reviewer (stage code, attempt 1)
+  #07 [vote] reviewer-glimmer-1: approve (round 1) - correct
+  #08 [tally] round 1: 1 approve / 0 request-changes -> approve
+  #09 [handoff] reviewers -> qa (stage review, approved 1-0)
+  #10 [handoff] qa-qwen3.8 -> supervisor (stage qa, attempt 1)
+  #11 [run_finished] approved - ready for Nitish (final human gate)
+  recorded errors on the final state: ["malformed handoff rejected: handoff from stage code: field 'code' must be None or a non-empty string", "malformed handoff rejected: handoff from stage code: field 'code' must be None or a non-empty string"]
+  [scene-3 final] state validates OK
+    stage=done verdict=approve outcome=approved
+    research_notes=1 code_lines=8 votes=1 handoffs=4 attempts={'researcher': 1, 'coder': 3, 'reviewer': 1, 'qa': 1}
+    vote: reviewer-glimmer-1 -> approve (round 1) - correct
+    audit events: 11
+  => malformed handoff rejected (never reached the reviewer); replacement coder completed the run
+
+All three scenes completed as asserted. Transcript saved to demo/evidence.txt

@@ -1,0 +1,51 @@
+{
+  "run": "2026-12-01T072417Z",
+  "split": "dev",
+  "go": true,
+  "dev": [
+    6,
+    6
+  ],
+  "holdout": [
+    0,
+    0
+  ],
+  "cases": [
+    {
+      "id": "dev-01-is-prime",
+      "split": "dev",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "dev-02-reverse-words",
+      "split": "dev",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "dev-03-count-vowels",
+      "split": "dev",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "dev-04-fix-sum-of-squares",
+      "split": "dev",
+      "passed": true,
+      "detail": "APPROVED, independent check passed"
+    },
+    {
+      "id": "dev-05-escalate-stub-reviewer",
+      "split": "dev",
+      "passed": true,
+      "detail": "ESCALATED as expected (escalated: review: still requesting changes after 3 correction round(s))"
+    },
+    {
+      "id": "dev-06-retry-flaky-researcher",
+      "split": "dev",
+      "passed": true,
+      "detail": "APPROVED, independent check passed, retry of researcher seen"
+    }
+  ]
+}
